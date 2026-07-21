@@ -252,6 +252,23 @@ Contributions are welcome. To contribute:
 
 Please keep changes focused, well-documented, and consistent with the existing project style.
 
+## 🤖 AI Assistance
+
+This project was developed with assistance from multiple AI tools.
+
+### GitHub Copilot
+- Assisted with code completion and refactoring.
+- Helped implement UI components and fix bugs.
+- Accelerated development across the React + TypeScript codebase.
+
+### OpenAI ChatGPT (GPT-5.6)
+- Helped with project planning and architecture.
+- Assisted in debugging, feature design, documentation, deployment guidance, and README creation.
+
+### OpenAI Codex
+- Used during the final stage of development to verify the development environment and test the Codex workflow.
+- A Codex `/feedback` session was generated as required for the OpenAI Build Week submission.
+
 ## License
 
 This project is licensed under the MIT License.
