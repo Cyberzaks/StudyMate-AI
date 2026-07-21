@@ -64,40 +64,40 @@ The following screenshots highlight the main experience areas of the platform:
 
 ### Landing Page
 
-![Landing Page](screenshots/landing-page.svg)
+![Landing Page](screenshots/landing-page.png)
 
 ### Dashboard
 
-![Dashboard](screenshots/dashboard.svg)
+![Dashboard](screenshots/dashboard.png)
 
 ### Notes
 
-![Notes](screenshots/notes.svg)
+![Notes](screenshots/notes.png)
 
 ### AI Chat
 
-![AI Chat](screenshots/ai-chat.svg)
+![AI Chat](screenshots/ai-chat.png)
 
 ### Quiz Generator
 
-![Quiz Generator](screenshots/quiz-generator.svg)
+![Quiz Generator](screenshots/quiz-generator.png)
 
 ### Study Planner
 
-![Study Planner](screenshots/study-planner.svg)
+![Study Planner](screenshots/study-planner.png)
 
 ### Analytics
 
-![Analytics](screenshots/analytics.svg)
+![Analytics](screenshots/analytics.png)
 
 ### Profile
 
-![Profile](screenshots/profile.svg)
+![Profile](screenshots/profile.png)
 
 ## Demo
 
-- **Live Demo**: TODO: Add Vercel deployment URL
-- **Demo Video**: TODO: Add YouTube demo link
+- **Live Demo**:(https://study-mate-ai-kappa.vercel.app/)
+- **Demo Video**:(https://youtu.be/mIO8nxtC9wk)
 
 ## Tech Stack
 
@@ -143,7 +143,7 @@ StudyMate AI follows a modular architecture designed for scalability and maintai
 Follow these steps to get the project running locally:
 
 ```bash
-# TODO: Insert your GitHub repository URL
+# TODO: (https://github.com/cyberzaks/StudyMate-AI)
 git clone <repository-url>
 cd studymate-ai
 npm install
@@ -276,8 +276,8 @@ copies or substantial portions of the Software.
 
 **Author:** Zakariyya Abdullahi
 
-- **GitHub:** TODO: Add GitHub repository URL
-- **LinkedIn:** TODO: Add LinkedIn profile URL
+- **GitHub:** TODO: (https://github.com/cyberzaks)
+- **LinkedIn:** TODO: (https://linkedIn.com/Zakariyya-abdullahi
 
 ## Acknowledgements
 
