@@ -64,31 +64,31 @@ The following screenshots highlight the main experience areas of the platform:
 
 ### Landing Page
 
-![Landing Page](screenshots/landing-page.png)
+![Landing Page](screenshots/Landing-Page.png)
 
 ### Dashboard
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/Dashboard.png)
 
 ### Notes
 
-![Notes](screenshots/notes.png)
+![Notes](screenshots/Notes.png)
 
 ### AI Chat
 
-![AI Chat](screenshots/ai-chat.png)
+![AI Chat](screenshots/AI-chat.png)
 
 ### Quiz Generator
 
-![Quiz Generator](screenshots/quiz-generator.png)
+![Quiz Generator](screenshots/Quiz-Generator.png)
 
 ### Study Planner
 
-![Study Planner](screenshots/study-planner.png)
+![Study Planner](screenshots/Study-Planner.png)
 
 ### Analytics
 
-![Analytics](screenshots/analytics.png)
+![Analytics](screenshots/Analytics.png)
 
 ### Profile
 
