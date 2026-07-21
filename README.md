@@ -296,12 +296,6 @@ copies or substantial portions of the Software.
 - **GitHub:** TODO: (https://github.com/cyberzaks)
 - **LinkedIn:** TODO: (https://linkedIn.com/Zakariyya-abdullahi
 
-## Acknowledgements
+ ## 🙏 Acknowledgements
 
-Special thanks to:
-
-- React
-- Supabase
-- Vite
-- Tailwind CSS
-- OpenAI Build Week
+Special thanks to OpenAI Build Week for providing the opportunity to build and showcase StudyMate AI, and to the open-source community whose tools and libraries made this project possible.
