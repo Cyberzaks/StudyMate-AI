@@ -1,0 +1,682 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-primary: oklch(0.54 0.25 293.01);
+  --color-on-primary: oklch(1.0 0 0);
+  --color-secondary: oklch(0.61 0.22 292.72);
+  --color-accent: oklch(0.55 0.18 260.0);
+  --color-background: oklch(0.05 0.01 265.0);
+  --color-foreground: oklch(0.95 0.01 265.0);
+  --color-muted: oklch(0.12 0.02 265.0);
+  --color-card: oklch(0.16 0.02 265.0);
+  --color-border: oklch(0.22 0.03 265.0);
+  --color-destructive: oklch(0.58 0.21 27.33);
+  --color-ring: oklch(0.54 0.25 293.01);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html.dark {
+  --color-background: oklch(0.05 0.01 265.0);
+  --color-foreground: oklch(0.95 0.01 265.0);
+  --color-muted: oklch(0.12 0.02 265.0);
+  --color-card: oklch(0.16 0.02 265.0);
+  --color-border: oklch(0.22 0.03 265.0);
+}
+
+html.light {
+  --color-background: oklch(0.98 0.01 265.0);
+  --color-foreground: oklch(0.19 0.02 265.0);
+  --color-muted: oklch(0.94 0.01 265.0);
+  --color-card: oklch(1 0 0);
+  --color-border: oklch(0.88 0.01 265.0);
+}
+
+/* ========================================
+   StudyMate AI - Global Styles
+   Dark theme with purple/blue gradient accent
+   ======================================== */
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-background);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: var(--color-background);
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, #7C3AED, #3B82F6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient border for cards */
+.gradient-border {
+  position: relative;
+  border-radius: 12px;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.5), rgba(59, 130, 246, 0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Hero background with gradient and dot grid */
+.bg-hero {
+  background-color: oklch(0.04 0.01 265.0);
+  background-image:
+    radial-gradient(
+      circle at 50% 100%,
+      oklch(0.54 0.25 293 / 0.15) 0%,
+      oklch(0.55 0.18 260 / 0.08) 25%,
+      transparent 50%
+    ),
+    radial-gradient(oklch(0.54 0.25 293 / 0.06) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    24px 24px;
+  background-position: center, center;
+}
+
+/* Glow effect for feature cards */
+.card-glow {
+  position: relative;
+  transition: all 0.3s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Custom scrollbar for sidebar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.03 265);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.4 0.04 265);
+}
+
+/* Smooth focus ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   StudyMate AI - Landing Page Animations & Utilities
+   ======================================== */
+
+/* ---- Scroll Reveal Animations ---- */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Animated gradient shift */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating animation for hero orbs */
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-15px) scale(1.03); }
+}
+
+/* Pulse glow for CTA buttons */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.5);
+  }
+}
+
+/* Slow spin for decorative elements */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Utility classes */
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+/* Stagger delay utilities */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ---- Glassmorphism ---- */
+.glass {
+  background: rgba(26, 26, 46, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+}
+
+.glass-light {
+  background: rgba(26, 26, 46, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+/* ---- Animated Gradient Text ---- */
+.text-gradient-animated {
+  background: linear-gradient(135deg, #7C3AED, #3B82F6, #7C3AED, #6366F1);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* ---- Dashboard Mockup ---- */
+.mockup-window {
+  background: oklch(0.08 0.015 265.0);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 0 60px rgba(124, 58, 237, 0.1),
+    0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.mockup-sidebar {
+  background: oklch(0.06 0.012 265.0);
+  border-right: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+.mockup-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.mockup-card {
+  background: oklch(0.12 0.02 265.0);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.mockup-card:hover {
+  border-color: rgba(124, 58, 237, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Animated pulse dot for mockup status indicator */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-status-pulse {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+/* ---- Feature Card Glass Effect ---- */
+.feature-card-glass {
+  position: relative;
+  background: oklch(0.12 0.02 265.0 / 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feature-card-glass:hover {
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow:
+    0 0 30px rgba(124, 58, 237, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.2);
+  transform: translateY(-4px);
+}
+
+.feature-card-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), transparent 50%);
+  pointer-events: none;
+}
+
+/* ---- FAQ Accordion ---- */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.faq-answer.open {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer > div {
+  overflow: hidden;
+}
+
+/* ---- Scrollbar for landing page ---- */
+html::-webkit-scrollbar {
+  width: 6px;
+}
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.03 265);
+  border-radius: 3px;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.4 0.04 265);
+}
+
+/* ---- Benefit comparison styling ---- */
+.benefit-check {
+  color: #22C55E;
+}
+
+.benefit-cross {
+  color: #EF4444;
+}
+
+/* ---- Testimonial card ---- */
+.testimonial-card {
+  background: oklch(0.12 0.02 265.0 / 0.6);
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(124, 58, 237, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+}
+
+/* ---- Step timeline connector ---- */
+.step-connector {
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(124, 58, 237, 0.5), rgba(59, 130, 246, 0.2));
+}
+
+/* ---- Stagger animation for feature cards ---- */
+.stagger-children > * {
+  opacity: 0;
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 500ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 600ms; }
+
+/* ---- Mobile nav animation ---- */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out forwards;
+}
+
+/* ========================================
+   Markdown Content Styles (for NoteViewer)
+   ======================================== */
+
+.prose-custom {
+  line-height: 1.75;
+  color: var(--color-foreground);
+}
+
+.prose-custom > *:first-child {
+  margin-top: 0;
+}
+
+.prose-custom > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Headings already handled by ReactMarkdown components */
+
+.prose-custom pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose-custom code {
+  font-size: 0.875em;
+}
+
+.prose-custom img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+}
+.prose-custom video {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+}
+
+.prose-custom iframe {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+}
+
+.prose-custom .contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose-custom .task-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose-custom .task-list-item input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--color-primary);
+}
+
+/* ─── Bounce animation for typing indicator ─── */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+/* ─── Inline code styling in chat ─── */
+.prose-custom code:not(pre code) {
+  background: var(--color-muted);
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: var(--color-primary);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Print Styles
+   ═══════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════ */
+
+@media print {
+  /* Hide everything except the study plan content */
+  body {
+    background: white !important;
+    color: black !important;
+    font-family: 'Georgia', 'Times New Roman', serif !important;
+  }
+
+  /* Hide navigation, sidebar, buttons, etc. */
+  header,
+  nav,
+  aside,
+  .sidebar,
+  .topbar,
+  .print\:hidden,
+  button,
+  [role="menu"],
+  .export-dropdown,
+  iframe,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure the main content area uses full width */
+  main,
+  .planner-content,
+  .max-w-5xl {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Study plan cards retain their structure */
+  .rounded-xl {
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    border-radius: 4px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Day cards */
+  .bg-card {
+    background: #fafafa !important;
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 4px !important;
+  }
+
+  /* Ensure all text is dark on white */
+  .text-foreground,
+  .text-foreground\/80,
+  .text-foreground\/70,
+  .text-foreground\/60,
+  .text-foreground\/50,
+  .text-foreground\/40,
+  .text-foreground\/30 {
+    color: #222 !important;
+  }
+
+  .text-primary {
+    color: #7C3AED !important;
+  }
+
+  .text-accent {
+    color: #059669 !important;
+  }
+
+  .text-amber-400\/80 {
+    color: #b8860b !important;
+  }
+
+  .text-amber-400\/60 {
+    color: #b8860b !important;
+  }
+
+  /* Progress bar */
+  .bg-gradient-to-r {
+    background: #7C3AED !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .bg-muted {
+    background: #eee !important;
+  }
+
+  /* Checkbox colors */
+  .bg-accent {
+    background: #059669 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Dot indicators */
+  .bg-accent\/15 {
+    background: #05966920 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .bg-primary\/10 {
+    background: #7C3AED15 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .border-border {
+    border-color: #ddd !important;
+  }
+
+  .border-accent\/30,
+  .border-accent\/20 {
+    border-color: #05966960 !important;
+  }
+
+  /* Day indicator dots */
+  .w-3\.h-3\.rounded-full {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Prevent orphans and widows */
+  p, li, h2, h3, h4 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Page margins */
+  @page {
+    margin: 15mm 20mm;
+    size: A4;
+  }
+
+  /* Remove animations */
+  * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  /* Links: show URL */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
+
+  /* Ensure images fit */
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+}
